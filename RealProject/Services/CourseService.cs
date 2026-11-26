@@ -7,6 +7,16 @@ namespace RealProject.Services
     {
         public CourseService(AppDbContext context) : base(context) { }
 
+        public bool HasAccess(int UserId, int CourseId)
+        {
+            var res = _context.Courses
+                .FirstOrDefault(c => c.Id == CourseId && c.InstructorId == UserId);
+            
+            if(res == null) return false;
+            
+            return true;
+        }
+
         //public Course? GetAllVideosOfACousre(int courseId)
         public List<Video> GetAllVideosOfACousre(int courseId)
         {

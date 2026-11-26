@@ -30,6 +30,8 @@ namespace RealProject.Areas.User.Controllers
             else
             {
                 ViewBag.CourseName = "عنوان یافت نشد.";
+                ViewBag.PageCount = 0;
+                ViewBag.CourseId = -1;
             }
 
             return View(res);
@@ -47,14 +49,12 @@ namespace RealProject.Areas.User.Controllers
             var res = service.Create(Model);
             if(res > 0)
             {
-
+                return RedirectToAction("Index", new { Message = "success" });
             }
             else
             {
-
+                return RedirectToAction("Index", new { Message = "error" });
             }
-
-            return View();
         }
 
         public IActionResult Edit(int Id)

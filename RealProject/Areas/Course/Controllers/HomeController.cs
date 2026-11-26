@@ -1,8 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RealProject.Entities;
 using RealProject.Models;
 using RealProject.Services;
+using System.Data;
 using System.Diagnostics;
+using System.Security.Claims;
 
 namespace RealProject.Areas.User.Controllers
 {
@@ -24,6 +27,7 @@ namespace RealProject.Areas.User.Controllers
             return View(res);
         }
 
+        [Authorize(Roles = "User")]
         public IActionResult Create()
         {
             InstructorService service = new InstructorService(_context);
@@ -35,6 +39,7 @@ namespace RealProject.Areas.User.Controllers
             return View();
         }
 
+        [Authorize(Roles = "User")]
         [HttpPost]
         public async Task<IActionResult> Create(Course Model, IFormFile UploadedFile)
         {
@@ -65,6 +70,7 @@ namespace RealProject.Areas.User.Controllers
             }
         }
 
+        [Authorize(Roles = "User")]
         public IActionResult Edit(int Id)
         {
             CourseService courseService = new CourseService(_context);
@@ -75,10 +81,22 @@ namespace RealProject.Areas.User.Controllers
             return View(course);
         }
 
+        [Authorize(Roles = "User")]
         [HttpPost]
         public IActionResult Edit(Course Model)
         {
+            ClaimsPrincipal cp = this.User;
+            string userId = cp.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
+
             CourseService courseService = new CourseService(_context);
+
+            //Check if user has access to course
+            //bool hasAccess = courseService.HasAccess(Int32.Parse(userId), Model.Id);
+            //if (!hasAccess)
+            //{
+            //    return Redirect("/Auth/User/Forbidden/");
+            //}
+
             var res = courseService.Update(Model);
             if (res > 0)
             {
@@ -98,11 +116,6 @@ namespace RealProject.Areas.User.Controllers
                 return RedirectToAction("Index", new { Message = "success" });
             else
                 return RedirectToAction("Index", new { Message = "error" });
-        }
-
-        public IActionResult Privacy()
-        {
-            return View();
         }
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

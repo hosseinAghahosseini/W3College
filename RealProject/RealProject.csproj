@@ -20,4 +20,8 @@
     <Folder Include="wwwroot\upload\courses\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="Models\UserLoginModel.cs" />
+  </ItemGroup>
+
 </Project>

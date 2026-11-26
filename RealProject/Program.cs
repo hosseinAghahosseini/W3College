@@ -21,8 +21,8 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
   {
       options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
       options.SlidingExpiration = true;
-      options.AccessDeniedPath = "/User/Home/Forbidden/";
-      options.LoginPath = "/User/Profile/Login/";
+      options.AccessDeniedPath = "/Auth/User/Forbidden/";
+      options.LoginPath = "/Auth/User/Login/";
   });
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddHttpContextAccessor();
