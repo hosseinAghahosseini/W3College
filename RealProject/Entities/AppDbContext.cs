@@ -9,6 +9,7 @@ namespace RealProject.Entities
         //User Management
         public DbSet<Admin> Admins { get; set; }
         public DbSet<User> Users { get; set; }
+        public DbSet<Instructor> Instructors { get; set; }
 
         //Course
         public DbSet<Course> Courses { get; set; }
@@ -16,12 +17,15 @@ namespace RealProject.Entities
         public DbSet<Video> Videos { get; set; }
         public DbSet<Tutorial> Tutorials { get; set; }
         public DbSet<Quiz> Quizes { get; set; }
-        public DbSet<Instructor> Instructors { get; set; }
+
 
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
         protected override void OnModelCreating(ModelBuilder builder)
         {
             builder.Entity<User>()
+            .HasAlternateKey(c => c.PhoneNumber);
+
+            builder.Entity<Admin>()
             .HasAlternateKey(c => c.PhoneNumber);
 
             base.OnModelCreating(builder);

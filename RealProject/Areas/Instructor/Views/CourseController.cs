@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RealProject.Controllers;
 using RealProject.Entities;
 using RealProject.Models;
 using RealProject.Services;
@@ -9,13 +10,9 @@ using System.Security.Claims;
 
 namespace RealProject.Areas.User.Controllers
 {
-    public class HomeController : Controller
+    public class CourseController : BaseController
     {
-        private readonly AppDbContext _context;
-        public HomeController(AppDbContext context)
-        {
-            _context = context;
-        }
+        public CourseController(AppDbContext context) : base(context) { }
 
         public IActionResult Index()
         {
@@ -86,12 +83,12 @@ namespace RealProject.Areas.User.Controllers
         public IActionResult Edit(Course Model)
         {
             ClaimsPrincipal cp = this.User;
-            string userId = cp.Claims.First(c => c.Type == ClaimTypes.NameIdentifier).Value;
+            int userId = GetLoggedInUserId();
 
             CourseService courseService = new CourseService(_context);
 
             //Check if user has access to course
-            //bool hasAccess = courseService.HasAccess(Int32.Parse(userId), Model.Id);
+            //bool hasAccess = courseService.HasAccess(userId, Model.Id);
             //if (!hasAccess)
             //{
             //    return Redirect("/Auth/User/Forbidden/");

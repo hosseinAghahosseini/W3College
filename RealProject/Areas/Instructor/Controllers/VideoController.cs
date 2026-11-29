@@ -1,18 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
+using RealProject.Controllers;
 using RealProject.Entities;
 using RealProject.Models;
 using RealProject.Services;
 using System.Diagnostics;
 
-namespace RealProject.Areas.User.Controllers
+namespace RealProject.Areas.Instructor.Controllers
 {
-    public class VideoController : Controller
+    [Area("Instructor")]
+    public class VideoController : BaseController
     {
-        private readonly AppDbContext _context;
-        public VideoController(AppDbContext context)
-        {
-            _context = context;
-        }
+        public VideoController(AppDbContext context) : base(context) { }
+
         public IActionResult Create()
         {
             var qualities = Video.GetQualityList();

@@ -1,0 +1,84 @@
+﻿@model IEnumerable<RealProject.Entities.Course>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1 class="display-4">Welcome To W3College</h1>
+
+<br />
+
+<p>Want to test the actual stuff while watching an instructional video?</p>
+<p>We have a solution for you.</p>
+
+<div>
+    <a href="#" style="color: darkblue">Study the Courses</a> |
+    <a href="#" style="color: darkgreen">Learn about Instructors</a> |
+    <a href="/Auth/User/Logout" style="color: red">Logout</a>
+</div>
+
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.VoteScore)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Description)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ThumbnailUrl)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Instructor)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.CreationDate)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VoteScore)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+                    @Html.Raw(item.Description)
+            </td>
+            <td>
+                <img src="@item.ThumbnailUrl" style="height:100px" /> 
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.InstructorId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.CreationDate)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-controller="Topic" asp-action="Index" asp-route-id="@item.Id">Topics</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

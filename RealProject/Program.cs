@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using RealProject.Entities;
+using RealProject.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,17 +16,26 @@ builder.Services.AddDbContextPool<AppDbContext>((serviceProvider, optionsBuilder
     optionsBuilder.UseInternalServiceProvider(serviceProvider);
 });
 
-
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
   .AddCookie(options =>
   {
       options.ExpireTimeSpan = TimeSpan.FromMinutes(30);
       options.SlidingExpiration = true;
-      options.AccessDeniedPath = "/Auth/User/Forbidden/";
-      options.LoginPath = "/Auth/User/Login/";
+      options.AccessDeniedPath = "/Auth/Home/Forbidden/";
+      options.LoginPath = "/Auth/Home/Login/";
   });
 builder.Services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
 builder.Services.AddHttpContextAccessor();
+
+//Register services
+builder.Services.AddScoped<InstructorService>();
+builder.Services.AddScoped<AdminService>();
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<CourseService>();
+builder.Services.AddScoped<TopicService>();
+builder.Services.AddScoped<VideoService>();
+builder.Services.AddScoped<TutorialService>();
+builder.Services.AddScoped<QuizService>();
 
 
 var app = builder.Build();
@@ -39,6 +49,10 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+//To serve .html files from wwwroot
+app.UseStaticFiles();
+
 app.UseRouting();
 
 var cookiePolicyOptions = new CookiePolicyOptions
@@ -54,7 +68,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{area=Course}/{controller=Home}/{action=Index}/{id?}")
+    pattern: "{area=User}/{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

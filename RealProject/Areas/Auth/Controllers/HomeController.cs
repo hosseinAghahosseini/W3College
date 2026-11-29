@@ -2,35 +2,19 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using RealProject.Controllers;
 using RealProject.Entities;
 using RealProject.Models;
 using RealProject.Services;
 using System.Diagnostics;
 using System.Security.Claims;
 
-namespace RealProject.Areas.User.Controllers
+namespace RealProject.Areas.Auth.Controllers
 {
-    public class UserController : Controller
+    [Area("Auth")]
+    public class HomeController : BaseController
     {
-        private readonly AppDbContext _context;
-        public UserController(AppDbContext context)
-        {
-            _context = context;
-        }
-
-        [Authorize(Roles = "User")]
-        public IActionResult Index()
-        {
-            UserService service = new UserService(_context);
-            var user = service.ReadSingle(1);
-            ViewBag.Name = user.FirstName + " " + user.LastName;
-            return View();
-        }
-
-        public IActionResult Forbidden()
-        {
-            return View();
-        }
+        public HomeController(AppDbContext context) : base(context) { }
 
         public IActionResult Register()
         {
@@ -77,18 +61,38 @@ namespace RealProject.Areas.User.Controllers
         [HttpPost]
         public async Task<IActionResult> Login(UserLoginModel Model)
         {
-            UserService userService = new UserService(_context);
-            var res = userService.Login(Model);
+            if (Model == null)
+            {
+                ViewBag.Message = "Login Failed";
+                return RedirectToAction("Login");
+            }
+
+            int res = -2;
+            if(Model.Role == "User")
+            {
+                UserService service = new UserService(_context);
+                res = service.Login(Model);
+            }
+            else if (Model.Role == "Instructor")
+            {
+                InstructorService service = new InstructorService(_context);
+                res = service.Login(Model);
+            }
+            else if (Model.Role == "Admin")
+            {
+                AdminService service = new AdminService(_context);
+                res = service.Login(Model);
+            }
 
             if (res < 0)
             {
-                ViewBag.Message = "Login Failed";
+                ViewBag.Message = "Login Failed. No user was found.";
                 return View();
             }
 
             var claims = new List<Claim> {
                 new Claim(ClaimTypes.NameIdentifier, res.ToString()),
-                new Claim(ClaimTypes.Role, "User")
+                new Claim(ClaimTypes.Role, Model.Role)
             };
 
             var claimsIdentity = new ClaimsIdentity(
@@ -100,10 +104,10 @@ namespace RealProject.Areas.User.Controllers
                 new ClaimsPrincipal(claimsIdentity),
                 authProperties);
 
-            return RedirectToAction("Index");
+            return RedirectToAction("Index", "Home", new { area = Model.Role });
         }
 
-        [Authorize(Roles = "User")]
+        [Authorize(Roles = "User,Admin,Instructor")]
         [HttpGet]
         public async Task<IActionResult> Logout()
         {
@@ -112,5 +116,9 @@ namespace RealProject.Areas.User.Controllers
             return RedirectToAction("Login", new { Message = "Logout Successful" });
         }
 
+        public IActionResult Forbidden()
+        {
+            return View();
+        }
     }
 }

@@ -87,6 +87,28 @@ namespace RealProject.Services
             }
         }
 
+        public List<T> ReadPagination(bool orderByDesc = true, int PageNum = 1, int PageSize = 10)
+        {
+            try
+            {
+                if(orderByDesc)
+                    return _dbSet
+                        .Skip((PageNum - 1) * PageSize)
+                        .Take(PageSize)
+                        .OrderByDescending(c => c.Id)
+                        .ToList();
+                else
+                    return _dbSet
+                        .Skip((PageNum - 1) * PageSize)
+                        .Take(PageSize)
+                        .ToList();
+            }
+            catch (Exception ex)
+            {
+                return null;
+            }
+        }
+
         public T ReadSingle(int Id)
         {
             try

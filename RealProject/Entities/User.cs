@@ -17,8 +17,6 @@ namespace RealProject.Entities
         [StringLength(128, MinimumLength = 8)]
         public string Password { get; set; }
 
-        [NotMapped]
-        public string RePassword { get; set; }
         public string ImageUrl { get; set; } = "/images/omreh.svg";
     }
 }

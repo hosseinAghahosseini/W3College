@@ -1,19 +1,18 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RealProject.Controllers;
 using RealProject.Entities;
 using RealProject.Models;
 using RealProject.Services;
 using System.Diagnostics;
 
-namespace RealProject.Areas.User.Controllers
+namespace RealProject.Areas.Instructor.Controllers
 {
-    public class TopicController : Controller
+    [Area("Instructor")]
+    public class TopicController : BaseController
     {
-        private readonly AppDbContext _context;
-        public TopicController(AppDbContext context)
-        {
-            _context = context;
-        }
-
+        
+        public TopicController(AppDbContext context) : base(context) { }
+        
         public IActionResult Index(int Id, int PageNum = 1, int PageSize = 3)
         {
             TopicService service = new TopicService(_context);
@@ -95,12 +94,6 @@ namespace RealProject.Areas.User.Controllers
         public IActionResult Privacy()
         {
             return View();
-        }
-
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
 }
