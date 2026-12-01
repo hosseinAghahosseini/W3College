@@ -6,6 +6,15 @@
     <link href="css/style.css" type="text/css" rel="stylesheet"  />
     <title></title>
     <style>
+        :root {
+            --nav-size: 20px;
+            --defualt-size: 40px;
+            --palette-1: #155546;
+            --palette-2: #4F5468;
+            --palette-3: #546A7A;
+            --palette-4: #28A7BA;
+            --palette-5: #D6D9E5;
+        }
         a{
             color: red
         }
@@ -14,9 +23,11 @@
             font-style: italic;
         }
         .ostad{
-            border: 2px solid yellow;
+/*            border: 2px solid var(--palette-2);*/
+            box-shadow: 0px 0px 10px var(--palette-3);
             border-radius: 10px;
             margin: 4px;
+            padding: 20px;
         }
             .ostad:hover {
                 border: 2px solid orange;
@@ -25,6 +36,34 @@
         .bottom-link::after {
             content: "➜";
             color: midnightblue
+        }
+
+        nav {
+            position: fixed;
+            background-color: var(--palette-1);
+            top: 0px;
+            left: 0px;
+            padding: 5px;
+            display: block;
+            z-index: 10;
+            height: var(--nav-size);
+            width: 100%;
+        }
+        section, footer {
+            position: relative;
+            margin-top: var(--defualt-size) ;
+        }
+        nav > span{
+            margin: 0 10px;
+        }
+        nav > span > a {
+            color: #f1f1f1;
+        }
+        #logo {
+            color: gold;
+        }
+        body{
+            background-color: var(--palette-5);
         }
     </style>
 </head>
@@ -40,13 +79,18 @@
             <a href="#">Scam</a>
         </span>
         <span>
-            <a href="#">Account</a>
+            <a href="#" style="color: orange;">Account</a>
         </span>
     </nav>
 
     <section>
         <div>
-            Hero Slider 1
+            <p style="direction: rtl; text-align: left;">
+                وبسایت W3College
+                بهترین وبسایت جهت بازدید ویدیوهای آموزشی
+                توصیه شده توسط برترین Programmer های
+                تاریخ
+            </p>
         </div>
 
         <div>
@@ -88,7 +132,7 @@
         <div>
             <strong>Linus Torvalds</strong>
             <p>
-                I started developing linux because of the faboulous course
+                I started developing linux because of the fabulous course
                 presented by Dr. Sanati.
             </p>
         </div>
