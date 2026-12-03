@@ -7,35 +7,30 @@
     <title></title>
     <style>
         :root {
-            --nav-size: 20px;
+            --nav-size: 25px;
             --defualt-size: 40px;
             --palette-1: #155546;
-            --palette-2: #4F5468;
+            --palette-2: #61584F;
             --palette-3: #546A7A;
             --palette-4: #28A7BA;
             --palette-5: #D6D9E5;
+            --gold: gold;
+            --orange: orange;
+            --palette-4-bright: #00deff;
+        }
+        body {
+            background-color: var(--palette-5);
+            margin: 0;
         }
         a{
-            color: red
+            
         }
-        #logo{
+
+
+        #logo {
             font-weight: bold;
             font-style: italic;
-        }
-        .ostad{
-/*            border: 2px solid var(--palette-2);*/
-            box-shadow: 0px 0px 10px var(--palette-3);
-            border-radius: 10px;
-            margin: 4px;
-            padding: 20px;
-        }
-            .ostad:hover {
-                border: 2px solid orange;
-            }
-
-        .bottom-link::after {
-            content: "➜";
-            color: midnightblue
+            color: gold;
         }
 
         nav {
@@ -43,28 +38,65 @@
             background-color: var(--palette-1);
             top: 0px;
             left: 0px;
-            padding: 5px;
+            right: 0px;
+            padding: 14px 10px 16px;
             display: block;
             z-index: 10;
-            height: var(--nav-size);
-            width: 100%;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 3px 0 10px var(--palette-4);
         }
+            nav > span {
+                margin: 0 10px;
+            }
+                nav > span > a {
+                    color: #f1f1f1;
+                    text-decoration: none;
+                    margin: 0 5px;
+                }
+
         section, footer {
             position: relative;
-            margin-top: var(--defualt-size) ;
+            margin-top: var(--defualt-size);
+            padding: 20px;
         }
-        nav > span{
-            margin: 0 10px;
+
+        .ostad{
+            box-shadow: 0px 0px 10px var(--palette-4);
+            border-radius: 10px;
+            margin: 15px 5px;
+            padding: 20px;
         }
-        nav > span > a {
-            color: #f1f1f1;
+            .ostad:hover {
+                border: 2px solid var(--palette-4);
+            }
+
+        .student {
+            box-shadow: 0px 0px 10px var(--palette-2);
+            border-radius: 10px;
+            margin: 15px 5px;
+            padding: 20px;
         }
-        #logo {
-            color: gold;
+            .student:hover {
+                border: 2px solid var(--palette-2);
+            }
+
+        footer {
+            background: var(--palette-3);
+            color: white;
+            padding: 20px;
+            border-radius: 25px 25px 0px 0px;
+            box-sizing: border-box;
+            border-top: 2px solid var(--palette-4);
+            box-shadow: -2px 0 10px var(--palette-4);
         }
-        body{
-            background-color: var(--palette-5);
+        .bottom-link {
+            color: var(--palette-4-bright);
+            text-decoration: none;
         }
+            .bottom-link::after {
+                content: "➜";
+                color: var(--gold)
+            }
     </style>
 </head>
 <body>
@@ -129,7 +161,7 @@
             Students Reviews
         </h2>
 
-        <div>
+        <div class="student">
             <strong>Linus Torvalds</strong>
             <p>
                 I started developing linux because of the fabulous course
@@ -137,7 +169,7 @@
             </p>
         </div>
 
-        <div>
+        <div class="student">
             <strong>Andrew S. Tanenbaum</strong>
             <p>
                 I chose Dr. Nosrati because I thought Torvalds was wrong
@@ -145,14 +177,14 @@
             </p>
         </div>
 
-        <div>
+        <div class="student">
             <strong>Elon Musk</strong>
             <p>
                 Omreh managed to scam me. Nobody has ever done that before.
             </p>
         </div>
 
-        <div>
+        <div class="student">
             <strong>Terry Davis</strong>
             <p>
                 I skipped Dr Abduli's classes because the oracle 
