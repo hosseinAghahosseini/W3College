@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link href="css/style.css" type="text/css" rel="stylesheet"  />
-    <title></title>
+    <title>W3College</title>
     <style>
         :root {
             --nav-size: 25px;
@@ -22,99 +22,25 @@
             background-color: var(--palette-5);
             margin: 0;
         }
-        a{
-            
-        }
-
-
-        #logo {
-            font-weight: bold;
-            font-style: italic;
-            color: gold;
-        }
-
-        nav {
-            position: fixed;
-            background-color: var(--palette-1);
-            top: 0px;
-            left: 0px;
-            right: 0px;
-            padding: 14px 10px 16px;
-            display: block;
-            z-index: 10;
-            /*border-radius: 0 0 20px 20px;*/
-            box-shadow: 3px 0 10px var(--palette-4);
-        }
-            nav > span {
-                margin: 0 10px;
+        @Media print {
+            p {
+                color: red; /* some style */
             }
-                nav > span > a {
-                    color: #f1f1f1;
-                    text-decoration: none;
-                    margin: 0 5px;
-                }
-
-        section, footer {
-            position: relative;
-            margin-top: var(--defualt-size);
-            padding: 20px;
-        }
-
-        .hero {
-            padding: 0px;
-            margin-top: 50px;
-        }
-            .hero > div {
-                height: 300px;
-                background-size: cover;
-                background-position: center;
-                display: none;
-                padding: 10px;
+            #logo{
+                color: black;
+                font-size: 24px;
             }
-
-        .selected {
-            display: block !important;
         }
-
-        .ostad {
-            box-shadow: 0px 0px 10px var(--palette-4);
-            border-radius: 10px;
-            margin: 15px 5px;
-            padding: 20px;
-            border: 2px solid #ffffff38;
+        .tablet{
+            display: none;
         }
-            .ostad:hover {
-                border: 2px solid var(--palette-4);
+        @media screen and (max-width: 900px) and (min-width: 600px) {
+            .tablet {
+                display: block; /* some style */
             }
+        }
 
-        .student {
-            box-shadow: 0px 0px 10px var(--palette-2);
-            border-radius: 10px;
-            margin: 15px 5px;
-            padding: 20px;
-            border: 2px solid #ffffff38;
-        }
-            .student:hover {
-                border: 2px solid var(--palette-2);
-            }
 
-        footer {
-            background: var(--palette-3);
-            color: white;
-            padding: 20px;
-            border-radius: 25px 25px 0px 0px;
-            box-sizing: border-box;
-            border-top: 2px solid var(--palette-4);
-            box-shadow: -2px 0 10px var(--palette-4);
-        }
-        .bottom-link {
-            color: var(--palette-4-bright);
-            text-decoration: none;
-        }
-            .bottom-link::after {
-                content: "➜";
-                color: var(--gold)
-            }
     </style>
 </head>
 <body>
@@ -122,11 +48,12 @@
         <span id="logo">
             W3College
         </span>
-        <span>
+        <span class="course-list">
             <a href="#">C#</a>
             <a href="#">Golang</a>
             <a href="#">C++</a>
             <a href="#">Scam</a>
+            <a href="#">More...</a>
         </span>
         <span>
             <a href="#" style="color: orange;">Account</a>
@@ -135,7 +62,7 @@
 
     <section class="hero">
         <div class="selected" style="background-image: url('images/aholmes_canada.jpg')">
-            <p style="direction: rtl; text-align: center;">
+            <p class="hero-moto">
                 وبسایت W3College
                 بهترین وبسایت جهت بازدید ویدیوهای آموزشی
                 توصیه شده توسط برترین Programmer های
@@ -152,26 +79,63 @@
         </div>
     </section>
 
+    <section class="tablet">
+        <p>
+            If you are on a tablet, please sell your tablet and return on a PC.
+        </p>
+    </section>
+
     <section>
         <h2>
             Our Top Instructors
         </h2>
 
-        <div class="ostad">
-            Dr. Sanati
-        </div>
+        <div class="ostad-box">
+            <div class="ostad">
+                <img src="images/people/ostad1.png" />
+                <h6>Dr. Sanati</h6>
+                <div class="ostad-links">
+                    <a href="#"><img src="images/logos/linkedIn.png" /></a>
+                    <a href="#"><img src="images/logos/mail.png" /></a>
+                    <a href="#"><img src="images/logos/visacard.png" /></a>
+                    <a href="#"><img src="images/logos/youtube.png" /></a>
+                </div>
+            </div>
 
-        <div class="ostad">
-            Dr. Nosrati
-        </div>
+            <div class="ostad">
+                <img src="images/people/ostad2.png" />
+                <h6>Dr. Nosrati</h6>
+                <div class="ostad-links">
+                    <a href="#"><img src="images/logos/linkedIn.png" /></a>
+                    <a href="#"><img src="images/logos/mail.png" /></a>
+                    <a href="#"><img src="images/logos/visacard.png" /></a>
+                    <a href="#"><img src="images/logos/youtube.png" /></a>
+                </div>
+            </div>
 
-        <div class="ostad">
-            Dr. Omreh
-        </div>
+            <div class="ostad">
+                <img src="images/people/ostad3.png" />
+                <h6>Dr. Omreh</h6>
+                <div class="ostad-links">
+                    <a href="#"><img src="images/logos/linkedIn.png" /></a>
+                    <a href="#"><img src="images/logos/mail.png" /></a>
+                    <a href="#"><img src="images/logos/visacard.png" /></a>
+                    <a href="#"><img src="images/logos/youtube.png" /></a>
+                </div>
+            </div>
 
-        <div class="ostad">
-            Dr. Abduli
+            <div class="ostad">
+                <img src="images/people/ostad4.png" />
+                <h6>Dr. Abduli</h6>
+                <div class="ostad-links">
+                    <a href="#"><img src="images/logos/linkedIn.png" /></a>
+                    <a href="#"><img src="images/logos/mail.png" /></a>
+                    <a href="#"><img src="images/logos/visacard.png" /></a>
+                    <a href="#"><img src="images/logos/youtube.png" /></a>
+                </div>
+            </div>
         </div>
+        
     </section>
 
     <section>
@@ -180,53 +144,87 @@
         </h2>
 
         <div class="student">
-            <strong>Linus Torvalds</strong>
-            <p>
-                I started developing linux because of the fabulous course
-                presented by Dr. Sanati.
-            </p>
+            <img src="images/people/linus.jpg" />
+            <div class="student-info">
+                <strong>Linus Torvalds</strong>
+                <span>
+                    I started developing linux because of the fabulous course
+                    presented by Dr. Sanati.
+                </span>
+            </div>           
         </div>
 
         <div class="student">
-            <strong>Andrew S. Tanenbaum</strong>
-            <p>
-                I chose Dr. Nosrati because I thought Torvalds was wrong
-                but he was right.
-            </p>
+            <img src="images/people/andrew.jpg" />
+            <div class="student-info">
+                <strong>Andrew S. Tanenbaum</strong>
+                <span>
+                    I chose Dr. Nosrati because I thought Torvalds was wrong
+                    but he was right.
+                </span>
+            </div>
         </div>
 
         <div class="student">
-            <strong>Elon Musk</strong>
-            <p>
-                Omreh managed to scam me. Nobody has ever done that before.
-            </p>
+            <img src="images/people/elon.jpg" />
+            <div class="student-info">
+                <strong>Elon Musk</strong>
+                <span>
+                    Omreh managed to scam me. Nobody has ever done that before.
+                </span>
+            </div>
         </div>
 
         <div class="student">
-            <strong>Terry Davis</strong>
-            <p>
-                I skipped Dr Abduli's classes because the oracle 
-                told me to do so.
-            </p>
+            <img src="images/people/terry.jpg" />
+            <div class="student-info">
+                <strong>Terry Davis</strong>
+                <span>
+                    I skipped Dr Abduli's classes because the oracle
+                    told me to do so.
+                </span>
+            </div>
         </div>
     </section>
 
     <footer>
-        <div>
+        <div class="footer-info">
             <div>
-                <a href="#" class="bottom-link">Links 1</a>
-                <a href="#" class="bottom-link">Links 1</a>
-                <a href="#" class="bottom-link">Links 1</a>
+                <span id="logo">
+                    W3College
+                </span>
+                <p>W3College is the best place to learn everything about anything anywhere</p>
             </div>
             <div>
-                Links 2
+                <div>
+                    <a href="#" class="bottom-link">Links 1</a>
+                    <a href="#" class="bottom-link">Links 1</a>
+                    <a href="#" class="bottom-link">Links 1</a>
+                </div>
+                <div>
+                    Links 2
+                </div>
+                <div>
+                    Links 3
+                </div>
             </div>
             <div>
-                Links 3
+                <div>
+                    <a href="#" class="bottom-link">Links 1</a>
+                    <a href="#" class="bottom-link">Links 1</a>
+                    <a href="#" class="bottom-link">Links 1</a>
+                </div>
+                <div>
+                    Links 2
+                </div>
+                <div>
+                    Links 3
+                </div>
             </div>
         </div>
+        
 
-        <div>
+        <div class="copyright">
             Copyright 1999-2026 by W3College.
             All Rights Reserved. W3College is Powered by CSS Vanila.
         </div>
