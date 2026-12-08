@@ -1,0 +1,66 @@
+﻿.logo-middle {
+    position: absolute;
+    left: 45%;
+    font-size: 24px;
+    z-index: 5;
+    margin-top: 20px;
+
+    @media screen and (max-width: 576px) {
+        left: 38%;
+    }
+}
+
+.animation-area {
+    background: var(--palette-3);
+    margin-bottom: -40px;
+    border-bottom: 2px solid var(--palette-4);
+    
+}
+
+.element {
+    animation-name: wobbleAnimation;
+    animation-duration: 8s;
+    animation-timing-function: ease;
+    animation-iteration-count: infinite;
+    animation-direction: normal;
+    animation-fill-mode: both;
+    animation-delay: 0.5s;
+    position: relative;
+    width: 75px;
+    height: 75px;
+    background-size: 100%;
+
+    @media screen and (max-width: 576px) {
+        margin-left: -15px;
+        animation-delay: 1s;
+        animation-duration: 10s;
+    }
+}
+
+@keyframes wobbleAnimation {
+
+    0% {
+        background-image: url('../images/animation/before.png');
+        left: 6%;
+        transform: rotate(0);
+    }
+
+    44% {
+        background-image: url('../images/animation/before.png');
+        left: 45%;
+        transform: rotate(0);
+    }
+
+    56% {
+        background-image: url('../images/animation/after.png');
+        left: 46%;
+        transform: rotate(720deg);
+    }
+
+
+    100% {
+        background-image: url('../images/animation/after.png');
+        left: 82%;
+        transform: rotate(720deg);
+    }
+}

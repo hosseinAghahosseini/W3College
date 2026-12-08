@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\fonts\" />
     <Folder Include="wwwroot\upload\courses\" />
     <Folder Include="wwwroot\upload\instructors\" />
   </ItemGroup>

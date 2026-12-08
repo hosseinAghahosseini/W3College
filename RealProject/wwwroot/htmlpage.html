@@ -3,51 +3,85 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <link href="css/style.css" type="text/css" rel="stylesheet"  />
     <title>W3College</title>
+    <link href="css/style.css" type="text/css" rel="stylesheet" />
+    <link href="css/animation.css" type="text/css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
     <style>
         :root {
             --nav-size: 25px;
-            --defualt-size: 40px;
+            --defualt-size: 30px;
             --palette-1: #155546;
             --palette-2: #61584F;
-            --palette-3: #546A7A;
+            --palette-3: #4C6171;
             --palette-4: #28A7BA;
             --palette-5: #D6D9E5;
             --gold: gold;
             --orange: orange;
             --palette-4-bright: #00deff;
         }
+
+        .farsi {
+            font-family: "Alan Sans", sans-serif;
+            font-optical-sizing: auto;
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: EnglishTitle;
+            src: url('fonts/EncodeSansSemiExpanded-Bold.ttf');
+        }
+
+        @font-face {
+            font-family: EnglishText;
+            src: url('fonts/EncodeSansSemiExpanded-Regular.ttf');
+        }
+
+        .english-title {
+            font-family: EnglishTitle;
+        }
+        .english-text {
+            font-family: EnglishText;
+        }
+
         body {
             background-color: var(--palette-5);
             margin: 0;
+            font-family: EnglishText;
         }
+
         @Media print {
             p {
-                color: red; /* some style */
+                color: black;
             }
-            #logo{
+
+            nav {
                 color: black;
                 font-size: 24px;
             }
         }
-        .tablet{
+
+        .tablet {
             display: none;
         }
+
         @media screen and (max-width: 900px) and (min-width: 600px) {
             .tablet {
-                display: block; /* some style */
+                display: block;
             }
         }
-
-
     </style>
 </head>
 <body>
     <nav>
-        <span id="logo">
-            W3College
+        <span id="logo" class="logo logo-top">
+            <span>W3College</span>
+            <span id="threedot" onclick="ToggleNav()">≡</span>
         </span>
+        
         <span class="course-list">
             <a href="#">C#</a>
             <a href="#">Golang</a>
@@ -55,14 +89,14 @@
             <a href="#">Scam</a>
             <a href="#">More...</a>
         </span>
-        <span>
+        <span class="account-link">
             <a href="#" style="color: orange;">Account</a>
         </span>
     </nav>
 
     <section class="hero">
         <div class="selected" style="background-image: url('images/aholmes_canada.jpg')">
-            <p class="hero-moto">
+            <p class="hero-moto farsi">
                 وبسایت W3College
                 بهترین وبسایت جهت بازدید ویدیوهای آموزشی
                 توصیه شده توسط برترین Programmer های
@@ -86,7 +120,7 @@
     </section>
 
     <section>
-        <h2>
+        <h2 class="english-title">
             Our Top Instructors
         </h2>
 
@@ -96,9 +130,9 @@
                 <h6>Dr. Sanati</h6>
                 <div class="ostad-links">
                     <a href="#"><img src="images/logos/linkedIn.png" /></a>
-                    <a href="#"><img src="images/logos/mail.png" /></a>
-                    <a href="#"><img src="images/logos/visacard.png" /></a>
                     <a href="#"><img src="images/logos/youtube.png" /></a>
+                    <a href="#"><img src="images/logos/mail2.png" /></a>
+                    <a href="#"><img src="images/logos/visa.jpg" /></a>
                 </div>
             </div>
 
@@ -107,9 +141,9 @@
                 <h6>Dr. Nosrati</h6>
                 <div class="ostad-links">
                     <a href="#"><img src="images/logos/linkedIn.png" /></a>
-                    <a href="#"><img src="images/logos/mail.png" /></a>
-                    <a href="#"><img src="images/logos/visacard.png" /></a>
                     <a href="#"><img src="images/logos/youtube.png" /></a>
+                    <a href="#"><img src="images/logos/mail2.png" /></a>
+                    <a href="#"><img src="images/logos/visa.jpg" /></a>
                 </div>
             </div>
 
@@ -118,9 +152,9 @@
                 <h6>Dr. Omreh</h6>
                 <div class="ostad-links">
                     <a href="#"><img src="images/logos/linkedIn.png" /></a>
-                    <a href="#"><img src="images/logos/mail.png" /></a>
-                    <a href="#"><img src="images/logos/visacard.png" /></a>
                     <a href="#"><img src="images/logos/youtube.png" /></a>
+                    <a href="#"><img src="images/logos/mail2.png" /></a>
+                    <a href="#"><img src="images/logos/visa.jpg" /></a>
                 </div>
             </div>
 
@@ -129,35 +163,41 @@
                 <h6>Dr. Abduli</h6>
                 <div class="ostad-links">
                     <a href="#"><img src="images/logos/linkedIn.png" /></a>
-                    <a href="#"><img src="images/logos/mail.png" /></a>
-                    <a href="#"><img src="images/logos/visacard.png" /></a>
                     <a href="#"><img src="images/logos/youtube.png" /></a>
+                    <a href="#"><img src="images/logos/mail2.png" /></a>
+                    <a href="#"><img src="images/logos/visa.jpg" /></a>
                 </div>
             </div>
         </div>
-        
     </section>
 
+    <div class="animation-area">
+        <div class="logo logo-middle">
+            W3College
+        </div>
+        <div class="element"></div>
+    </div>
+
     <section>
-        <h2>
+        <h2 class="english-title">
             Students Reviews
         </h2>
 
         <div class="student">
             <img src="images/people/linus.jpg" />
             <div class="student-info">
-                <strong>Linus Torvalds</strong>
+                <strong><span>Linus Torvalds</span></strong>
                 <span>
                     I started developing linux because of the fabulous course
                     presented by Dr. Sanati.
                 </span>
-            </div>           
+            </div>
         </div>
 
         <div class="student">
             <img src="images/people/andrew.jpg" />
             <div class="student-info">
-                <strong>Andrew S. Tanenbaum</strong>
+                <strong><span>Andrew S. Tanenbaum</span></strong>
                 <span>
                     I chose Dr. Nosrati because I thought Torvalds was wrong
                     but he was right.
@@ -168,7 +208,7 @@
         <div class="student">
             <img src="images/people/elon.jpg" />
             <div class="student-info">
-                <strong>Elon Musk</strong>
+                <strong><span>Elon Musk</span></strong>
                 <span>
                     Omreh managed to scam me. Nobody has ever done that before.
                 </span>
@@ -178,7 +218,7 @@
         <div class="student">
             <img src="images/people/terry.jpg" />
             <div class="student-info">
-                <strong>Terry Davis</strong>
+                <strong><span>Terry Davis</span></strong>
                 <span>
                     I skipped Dr Abduli's classes because the oracle
                     told me to do so.
@@ -190,44 +230,52 @@
     <footer>
         <div class="footer-info">
             <div>
-                <span id="logo">
+                <span class="logo">
                     W3College
                 </span>
-                <p>W3College is the best place to learn everything about anything anywhere</p>
+                <p>
+                    W3College is the best place to learn everything about anything anywhere.
+                    <br />
+                    This website is proudly made by humans, for humans.
+                    <br />
+                    NO Gen AI has been used here and it's totally AI slop free.
+                </p>
+            </div>
+
+            <div>
+                <strong>Explore</strong>
+                <div class="bottom-link-box">
+                    <a href="#" class="bottom-link">Courses</a>
+                    <a href="#" class="bottom-link">Videos</a>
+                    <a href="#" class="bottom-link">Quizes</a>
+                </div>
             </div>
             <div>
-                <div>
-                    <a href="#" class="bottom-link">Links 1</a>
-                    <a href="#" class="bottom-link">Links 1</a>
-                    <a href="#" class="bottom-link">Links 1</a>
-                </div>
-                <div>
-                    Links 2
-                </div>
-                <div>
-                    Links 3
-                </div>
-            </div>
-            <div>
-                <div>
-                    <a href="#" class="bottom-link">Links 1</a>
-                    <a href="#" class="bottom-link">Links 1</a>
-                    <a href="#" class="bottom-link">Links 1</a>
-                </div>
-                <div>
-                    Links 2
-                </div>
-                <div>
-                    Links 3
+                <strong>Navigation</strong>
+                <div class="bottom-link-box">
+                    <a href="#" class="bottom-link bottom-link2">About Us</a>
+                    <a href="#" class="bottom-link bottom-link2">Contact Us</a>
+                    <a href="#" class="bottom-link bottom-link2">Account</a>
                 </div>
             </div>
         </div>
-        
+
 
         <div class="copyright">
-            Copyright 1999-2026 by W3College.
+            Copyright 1929-2029 by W3College.
             All Rights Reserved. W3College is Powered by CSS Vanila.
         </div>
     </footer>
+
+    <script>
+        function ToggleNav() {
+            var acountLink = document.getElementsByClassName('account-link')[0];
+            var courseList = document.getElementsByClassName('course-list')[0];
+            var nav = document.getElementsByTagName('nav')[0];
+            acountLink.classList.toggle('show');
+            courseList.classList.toggle('show');
+            nav.classList.toggle('flex-column');
+        }
+    </script>
 </body>
 </html>

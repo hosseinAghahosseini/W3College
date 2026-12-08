@@ -1,8 +1,8 @@
-﻿
-#logo {
+﻿.logo {
     font-weight: bold;
     font-style: italic;
     color: gold;
+    text-shadow: 1px 1px black;
 }
 
 nav {
@@ -47,7 +47,7 @@ nav {
 
 section, footer {
     position: relative;
-    margin-top: var(--defualt-size);
+    margin-top: 20px;
     padding: 60px;
 
     @media screen and (max-width: 576px) {
@@ -82,7 +82,7 @@ section, footer {
     direction: rtl;
     text-align: center;
     background-color: var(--palette-5);
-    border-radius: 0 15px 0 15px;
+    border-radius: 15px 0 15px 0;
     padding: 15px 25px;
     box-shadow: 4px 4px 10px var(--palette-4);
     font-size: 24px;
@@ -91,6 +91,11 @@ section, footer {
 
 .selected {
     display: flex !important;
+}
+
+h2 {
+    border-bottom: 4px solid var(--palette-1);
+    padding-bottom: 8px;
 }
 
 .ostad-box {
@@ -117,28 +122,29 @@ section, footer {
         border: 2px solid var(--palette-4);
     }
 
-.ostad img {
-    width: 250px;
-}
+    .ostad img {
+        width: 250px;
+    }
 
-.ostad h6{
-    text-align: center;
-    font-size: 20px;
-    margin: 6px 0 4px;
-    border-bottom: 2px solid var(--palette-4);
-    padding-bottom: 5px;
-}
+    .ostad h6 {
+        text-align: center;
+        font-size: 20px;
+        margin: 6px 0 4px;
+        border-bottom: 2px solid var(--orange);
+        padding-bottom: 5px;
+    }
 
 .ostad-links{
     display: flex;
     flex-direction: row;
     justify-content: center;
-    gap: 5px;
+    gap: 10px;
 }
 
-.ostad-links img{
-    width: 50px;
-}
+    .ostad-links img{
+        width: 35px;
+        border-radius: 5px;
+    }
 
 .student {
     box-shadow: 0px 0px 10px var(--palette-2);
@@ -163,6 +169,11 @@ section, footer {
         padding-right: 8px;
     }
 
+    .student > div > strong > span {
+        border-bottom: 2px ridge var(--orange);
+        padding-bottom: 8px;
+    }
+
 .student-info{
     display: flex;
     flex-direction: column;
@@ -179,26 +190,89 @@ footer {
     box-shadow: -2px 0 10px var(--palette-4);
 }
 
+.footer-info {
+    font-size: 18px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 10px;
+    @media screen and (min-width: 768px){
+        padding: 20px 20px 5px;
+    }
+}
+
+    .footer-info > div > strong {
+        padding-bottom: 5px;
+        border-bottom: 2px solid var(--orange);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+.bottom-link-box {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
 .bottom-link {
     color: var(--palette-4-bright);
     text-decoration: none;
 }
 
     .bottom-link::after {
-        content: "➜";
+        content: " ➜";
         color: var(--gold)
     }
 
-.footer-info {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-around;
-    gap: 20px;
+.bottom-link2::after {
+    content: " ➤";
+    color: var(--palette-5)
 }
 
 .copyright {
     text-align: center;
-    margin-top: 10px;
+    margin-top: 15px;
     padding-top: 10px;
     border-top: 2px solid var(--palette-1);
+}
+
+/* Navbar responsive */
+#threedot {
+    color: var(--orange);
+    font-weight: bold;
+    transform: translateY(-5px) scale(2);
+    text-shadow: none;
+    cursor: pointer;
+    display: none;
+}
+
+@media screen and (max-width: 576px){
+    #threedot{
+        display: block;
+    }
+    .course-list{
+        display: none;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 10px;
+    }
+    .account-link {
+        display: none;
+        margin-top: 10px;
+    }
+    .show{
+        display: flex;
+    }
+    .flex-column{
+        flex-direction: column;
+    }
+    nav{
+        display: block
+    }
+}
+
+.logo-top{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between
 }
